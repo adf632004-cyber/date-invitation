@@ -316,6 +316,48 @@
         height: 160px;
     }
 }
+
+        #page5 .proposal-card {
+    max-width: 650px;
+    width: 90%;
+    text-align: center;
+}
+
+#page5 .proposal-buttons {
+    position: relative;
+    height: 130px;
+    margin-top: 20px;
+}
+
+#page5 .proposal-buttons button {
+    position: absolute;
+    top: 40px;
+    margin: 0;
+}
+
+#page5 #noButton {
+    left: 65%;
+    background: #eeeeee;
+    color: #444;
+}
+
+#page5 .proposal-buttons button:first-child {
+    left: 20%;
+}
+
+#yesPopup {
+    max-width: min(400px, 85vw);
+    padding: 30px;
+    border: 2px solid #ff8bb3;
+    border-radius: 20px;
+    background: #fff0f5;
+    color: #742344;
+    text-align: center;
+}
+
+#yesPopup::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
     </style>
 </head>
 
@@ -519,6 +561,44 @@
     </div>
 </section>
 
+    <section id="page6" class="page">
+    <div class="card proposal-card">
+        <h1>Would you spend your life with me? 💗</h1>
+
+        <p>
+            I want a life where we tease each other,
+            get a little mad, and make up.
+            I want us to be each other's comfort zone,
+            to laugh at our own silly jokes,
+            and to grow old together.
+        </p>
+
+        <p>So, Jasmine, what do you say? 💌</p>
+
+        <div class="proposal-buttons" id="proposalButtons">
+            <button type="button" onclick="showYesPopup()">
+                Yes 💖
+            </button>
+
+            <button type="button" id="noButton">
+                No
+            </button>
+        </div>
+
+        <dialog id="yesPopup">
+            <h2>Jasmine Sharma 💗</h2>
+            <p>
+                I'm yours for the rest of my life.
+                I'm tied to you by all our memories,
+                and neither of us could untie that knot.
+            </p>
+            <button type="button" onclick="closeYesPopup()">
+                Close 💕
+            </button>
+        </dialog>
+    </div>
+</section>
+
     <!-- PAGE 4 -->
 
     <section id="page4" class="page">
@@ -575,6 +655,35 @@
 
         setInterval(createHeart, 450);
     </script>
+
+    <script>
+    const noButton = document.getElementById("noButton");
+    const proposalButtons = document.getElementById("proposalButtons");
+    let dodges = 0;
+
+    noButton.addEventListener("pointerenter", function(event) {
+        if (event.pointerType !== "mouse" || dodges >= 4) return;
+
+        const maxX = proposalButtons.clientWidth - noButton.offsetWidth;
+        const maxY = proposalButtons.clientHeight - noButton.offsetHeight;
+
+        noButton.style.left = Math.max(0, Math.random() * maxX) + "px";
+        noButton.style.top = Math.max(0, Math.random() * maxY) + "px";
+        dodges++;
+    });
+
+    noButton.addEventListener("click", function() {
+        alert("That's okay. Your answer is yours to choose. 💗");
+    });
+
+    function showYesPopup() {
+        document.getElementById("yesPopup").showModal();
+    }
+
+    function closeYesPopup() {
+        document.getElementById("yesPopup").close();
+    }
+</script>
 
 </body>
 </html>
