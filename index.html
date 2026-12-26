@@ -255,6 +255,67 @@
         text-align: center;
     }
 }
+
+        #page4 .story-card {
+    width: 90%;
+    max-width: 1000px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+#page4 .story-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 25px 0;
+}
+
+#page4 .story-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 0 0 230px;
+}
+
+#page4 .story-photos img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: white;
+    border: 5px solid white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255,105,180,0.4);
+}
+
+#page4 .story-photos img:first-child {
+    transform: rotate(-4deg);
+}
+
+#page4 .story-photos img:last-child {
+    transform: rotate(4deg);
+}
+
+#page4 .story-text {
+    flex: 1;
+    text-align: left;
+}
+
+@media (max-width: 600px) {
+    #page4 .story-container {
+        flex-direction: column;
+    }
+
+    #page4 .story-photos {
+        flex: unset;
+        flex-direction: row;
+        width: 100%;
+    }
+
+    #page4 .story-photos img {
+        width: 45%;
+        height: 160px;
+    }
+}
     </style>
 </head>
 
@@ -379,6 +440,80 @@
 
         <button onclick="nextPage(4)">
             If you miss me last night, click Next 💗
+        </button>
+
+    </div>
+</section>
+
+    <section id="page4" class="page">
+    <div class="card story-card">
+
+        <h1>Our First Text 💌</h1>
+
+        <div class="story-container">
+
+            <!-- Photos on the left -->
+            <div class="story-photos">
+                <img src="chat1.jpg" alt="Our first chat">
+                <img src="chat2.jpg" alt="Our confession">
+            </div>
+
+            <!-- Story on the right -->
+            <div class="story-text">
+
+                <p>
+                    I still remember it was 5th December
+                    when I sent you a friend request.
+                    I wanted to text you, but I wasn't
+                    ready or confident enough.
+                </p>
+
+                <p>
+                    Finally, on 6th December, I gathered
+                    the courage to text you, and that
+                    was the beginning of our beautiful
+                    first conversation. 💗
+                </p>
+
+                <p>
+                    Then came our confession, and honestly,
+                    I was so happy. That entire night,
+                    all I could think about was you.
+                </p>
+
+                <p>
+                    From our first confession to saying
+                    "I love you," I still haven't
+                    gotten over those beautiful moments.
+                    Every time I remember them, I start
+                    blushing with a little smile.
+                    Even right now, I'm blushing! 🙈
+                </p>
+
+                <p>
+                    And the efforts you put into everything,
+                    each and every time, mean so much to me.
+                    Thank you for that, Jasmine Sharma. ❤️
+                </p>
+
+                <p>
+                    I honestly don't have enough words
+                    to express how special you are.
+                    All I want to say is that you are
+                    the most wonderful girl I had been
+                    searching for all this time.
+                </p>
+
+                <p>
+                    Thank you for coming into my life
+                    and making it so beautiful. 💗
+                </p>
+
+            </div>
+        </div>
+
+        <button onclick="nextPage(5)">
+            Click for the next memory 💗
         </button>
 
     </div>
