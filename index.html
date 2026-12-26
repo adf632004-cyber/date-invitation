@@ -189,6 +189,72 @@
                 padding: 13px 20px;
             }
         }
+
+        #page3 .eyes-card {
+    max-width: 950px;
+    width: 90%;
+}
+
+#page3 .eyes-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    margin: 25px 0;
+}
+
+#page3 .eyes-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 0 0 230px;
+}
+
+#page3 .eyes-photos img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+}
+
+#page3 .eyes-photos img:first-child {
+    transform: rotate(-5deg);
+}
+
+#page3 .eyes-photos img:last-child {
+    transform: rotate(5deg);
+}
+
+#page3 .eyes-text {
+    flex: 1;
+    text-align: left;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    #page3 .eyes-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #page3 .eyes-photos {
+        flex-direction: row;
+        flex: unset;
+        width: 100%;
+        gap: 10px;
+    }
+
+    #page3 .eyes-photos img {
+        width: 45%;
+        height: 140px;
+    }
+
+    #page3 .eyes-text {
+        text-align: center;
+    }
+}
     </style>
 </head>
 
@@ -272,35 +338,52 @@
 
     <!-- PAGE 3 -->
 
-    <section id="page3" class="page">
-        <div class="card">
+   <section id="page3" class="page">
+    <div class="card eyes-card">
 
-            <h1>Your beautiful eyes 💗</h1>
+        <h1>Your beautiful eyes 💗</h1>
 
-            <p>
-                There is something about your eyes
-                that I could never forget.
-            </p>
-            <p>
-    When I first looked into your eyes, I noticed how calm
-    and steady they were. The way you looked at me made me
-    feel like you wanted to talk to me, too.
-</p>
+        <div class="eyes-container">
 
-<p>
-    There was something comforting about your gaze.
-    For a moment, I forgot everything else around me.
-    I just wanted to stay there a little longer,
-    looking into your eyes and wondering what you were thinking. 💗
-</p>
+            <!-- Left side photos -->
+            <div class="eyes-photos">
+                <img src="images/eyes1.jpg" alt="Beautiful memory">
+                <img src="images/eyes2.jpg" alt="Beautiful memory">
+            </div>
 
-            <button onclick="nextPage(4)">
-                If you miss  me, click Next 💗
-            </button>
+            <!-- Right side message -->
+            <div class="eyes-text">
+
+                <p>
+                    There is something about your eyes
+                    that I could never forget.
+                </p>
+
+                <p>
+                    When I first looked into your eyes, I noticed
+                    how calm and steady they were. The way you
+                    looked at me made me feel like you wanted
+                    to talk to me, too.
+                </p>
+
+                <p>
+                    There was something comforting about your gaze.
+                    For a moment, I forgot everything else around me.
+                    I just wanted to stay there a little longer,
+                    looking into your eyes and wondering what
+                    you were thinking. 💗
+                </p>
+
+            </div>
 
         </div>
-    </section>
 
+        <button onclick="nextPage(4)">
+            If you miss me, click Next 💗
+        </button>
+
+    </div>
+</section>
 
     <!-- PAGE 4 -->
 
