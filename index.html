@@ -705,17 +705,21 @@ noButton.addEventListener("pointerenter", function(event) {
         document.getElementById("yesPopup").close();
     }
 </script>
-    <audio id="bgMusic" loop preload="auto">
+   <audio id="bgMusic" loop preload="auto">
     <source src="./song.mp3" type="audio/mpeg">
 </audio>
 
 <script>
     document.querySelector("#page1 button")
         .addEventListener("click", function () {
-            document.getElementById("bgMusic").play()
-                .catch(error => console.log("Music could not play:", error));
+
+            const music = document.getElementById("bgMusic");
+
+            music.currentTime = 18;
+            music.volume = 0.7;
+            music.play();
+
         });
 </script>
-
 </body>
 </html>
